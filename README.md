@@ -2,6 +2,10 @@
 
 NightProof checks Go README instructions overnight and delivers a tested patch for outdated package paths.
 
+## Demo
+
+[Watch or download the 73-second demo video](demo/NightProof.mp4).
+
 ## Start
 
 Install [Go 1.22+](https://go.dev/dl/). Node.js 22.18+ and npm enable the Omega agent workflow. Without Node, NightProof starts in Go-only mode. No API key is needed.
