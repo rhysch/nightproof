@@ -4,7 +4,9 @@ NightProof checks the Go commands in your README, recovers after interruption, a
 
 ## Demo
 
-[Watch the 73-second demo](demo/NightProof.mp4)
+[![Watch the NightProof demo](demo/preview.jpg)](demo/NightProof.mp4)
+
+Click the preview to play or download the 73-second video.
 
 ## Run
 
