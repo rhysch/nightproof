@@ -191,9 +191,14 @@ func recoverRun() {
 		}
 	}
 }
+func isPrivateHost(host string) bool {
+	ip := net.ParseIP(host)
+	return ip != nil && (ip.IsLoopback() || ip.IsPrivate())
+}
+
 func handle(w http.ResponseWriter, q *http.Request) {
 	host, _, _ := net.SplitHostPort(q.Host)
-	if host != "localhost" && host != "127.0.0.1" {
+	if host != "localhost" && host != "127.0.0.1" && !isPrivateHost(host) {
 		http.Error(w, "local only", 403)
 		return
 	}
@@ -316,11 +321,19 @@ func main() {
 			time.Sleep(min(time.Minute*10, time.Until(end)))
 		}
 	}
-	l, err := net.Listen("tcp4", "127.0.0.1:0")
+	bindHost := "127.0.0.1"
+	if os.Getenv("WSL_DISTRO_NAME") != "" {
+		bindHost = "0.0.0.0"
+	}
+	l, err := net.Listen("tcp4", net.JoinHostPort(bindHost, "0"))
 	if err != nil {
 		log.Fatal(err)
 	}
-	url := "http://" + l.Addr().String()
+	port := l.Addr().(*net.TCPAddr).Port
+	url := "http://127.0.0.1:" + fmt.Sprint(port)
+	if bindHost == "0.0.0.0" {
+		url = "http://localhost:" + fmt.Sprint(port)
+	}
 	fmt.Println("NightProof  " + url)
 	if !*noBrowser {
 		tool := "xdg-open"
