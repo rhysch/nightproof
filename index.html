@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang=en>
+<meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>NightProof · README checks</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#060607;color:#f7f7f7;font:15px/1.55 system-ui,sans-serif;color-scheme:dark}
+main,nav{width:min(1030px,91%);margin:auto}nav,header,.line,footer,summary{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}nav{padding:24px 0;border-bottom:1px solid #27272a}strong{font-size:21px;letter-spacing:-1px}strong:before{content:"";display:inline-block;width:21px;height:21px;border-radius:50%;box-shadow:-7px 5px #c4ff77;margin:0 12px 3px 8px}nav span,footer,small,.sub{color:#adadb6;font-size:14px}main{padding:44px 0}h1{font-size:clamp(32px,5vw,50px);letter-spacing:-2px;line-height:1.13;margin:10px 0 14px}h2{font-size:19px;letter-spacing:-.5px;margin:0}p{color:#babac2;margin:5px 0}header{margin-bottom:35px}label{display:block;font:bold 12px monospace;color:#c4ff77;letter-spacing:1.6px;text-transform:uppercase}button,a{display:inline-block;border-radius:9px;padding:13px 19px;border:0;background:#c4ff77;color:#102007;font:bold 15px system-ui;text-decoration:none;cursor:pointer}button:hover,a:hover{filter:brightness(1.14)}.quiet{background:#232327;color:#fff}button:disabled{opacity:.65;cursor:wait}
+article{border:1px solid #28282c;background:#101013;border-radius:17px;margin:20px 0;padding:24px}
+section{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:23px 0 0}section div{padding-top:14px;color:#93939f;border-top:4px solid #303035}section div.done{border-color:#c4ff77;color:white}section div.now{border-color:#b9aeff;color:#d7d0ff;animation:pulse 1.6s ease-in-out infinite alternate}@keyframes pulse{from{opacity:.55}to{opacity:1}}
+code,pre,time{font:14px/1.65 ui-monospace,monospace;overflow-wrap:anywhere}pre{margin:10px 0 0;background:#060608;padding:15px;border-radius:9px;white-space:pre-wrap;color:#cbcad3}
+details{border-top:1px solid #303035;padding:18px 0 0;margin:18px 0 0}summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary code{flex:1;min-width:120px}summary:after{content:'+';font-size:20px;color:#aaa}details[open] summary:after{content:'−'}
+b{font-size:13px;font-weight:550;padding:4px 10px;border-radius:7px;background:#242428;color:#ccc}.Verified,.Passed,.Complete{color:#c4ff77;background:#1d301c}.Failed,.Interrupted{color:#ffae8a;background:#392119}.Running{background:#2a2243;color:#cfc6ff}
+#fix{border-color:#32402a}#fix pre{font-size:16px}del{color:#ffad97;text-decoration:none}ins{color:#c4ff77;text-decoration:none}
+footer{padding:12px 0}footer a{padding:0;background:none;color:#d1ccff;font-weight:500}#warning.ok{color:#c4ff77}#warning{color:#ffb795;white-space:pre-wrap;overflow-wrap:anywhere}#actions{display:flex;gap:9px;flex-wrap:wrap}
+[hidden]{display:none!important}@media(max-width:650px){main{padding-top:26px}article{padding:17px}section{grid-template-columns:1fr 1fr}summary{gap:8px}summary code{font-size:12px}nav span{font-size:12px}}@media(prefers-reduced-motion:reduce){section div.now{animation:none}}
+</style>
+<nav><strong>NightProof</strong><span>Night Shift &nbsp; / &nbsp; Developer tools</span></nav>
+<main>
+<header><div><label id=eyebrow>README verification</label><h1 id=title>Does the quickstart work?</h1><p id=subtitle>Check the commands in a fresh copy. Review the changes before applying them.</p></div><div id=actions><button id=run>Run checks →</button><button class=quiet id=crash>Test recovery</button><button class=quiet id=action hidden></button></div></header>
+<p id=warning role=alert></p>
+<article><div class=line><h2 id=project>Connecting…</h2><div><time id=clock></time> &nbsp; <b id=status aria-live=polite></b></div></div>
+<section id=steps></section></article>
+<article id=fix hidden><div class=line><h2>Verified README patch</h2><a href=/patch download>Download patch ↓</a></div><div id=changes></div><p>Each replacement passed a clean build. Your repository is unchanged.</p></article>
+<article><div class=line><h2>Command results</h2><small id=hint>Expand a row for the output</small></div><div id=checks></div></article>
+<footer><span id=engine>Go worker</span><a href=/log download id=log hidden>Download run log ↓</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const el=(tag,t,cls)=>{const a=document.createElement(tag);a.textContent=t;if(cls)a.className=cls;return a}
+let prev='',state={},waiting=false
+function render(s){
+state=s
+const start=Date.parse(s.Started),end=s.Ended?Date.parse(s.Ended):Date.now()
+$('clock').textContent=s.Started?Math.max(0,(end-start)/1000).toFixed(0)+'s':''
+const key=JSON.stringify(s)
+if(key===prev)return
+prev=key; $("warning").className=s.Status==="Complete"?"ok":""
+const active=s.Status==='Running',paused=['Interrupted','Failed'].includes(s.Status),done=s.Status==='Complete',r=s.Report,stages=s.Done||[]
+$('status').textContent=s.Status;$('status').className=s.Status
+$('project').textContent=s.Project+' / README.md'
+$('eyebrow').textContent=done?'Morning report':'README verification'
+$('title').textContent=done?(r.Fixed?'A fix is ready for review.':r.Failed?'Some commands still fail.':r.Passed?'Supported checks passed.':'No supported checks.'):active?'Checking the quickstart…':paused?'Run paused.':'Does the quickstart work?'
+$('subtitle').textContent=done?r.Summary:active?'Progress is saved after each step. The first Go build may take a minute.':paused?'Resume from the last saved step or start a fresh run.':'Test the setup instructions in a clean copy of your project.'
+$('crash').hidden=active||paused;$('run').hidden=active;$('run').textContent=s.ID?'Run again →':'Run checks →'
+$('action').hidden=!active&&!paused;$('action').textContent=active?'Stop worker':'Resume →'
+$('action').className=active?'quiet':''
+$('warning').textContent=s.Error|| (s.RecoveryTest&&paused?'Worker stopped after inspection. Resume to keep the completed checks.':s.Resumed&&done?'Recovered from checkpoint. Inspection results were reused.':'')
+$('log').hidden=!s.ID
+$('engine').textContent=[s.Engine||'Go',r.Mode,s.Started&&'Started '+new Date(s.Started).toLocaleString()].filter(Boolean).join('  ·  ')
+$('steps').replaceChildren(...['Inspect','Propose fix','Verify','Report'].map((name,i)=>el('div',(i<stages.length?'✓ ':'0'+(i+1)+'  ')+name,i<stages.length?'done':active&&i===stages.length?'now':'')))
+$('checks').replaceChildren();$('changes').replaceChildren();$('fix').hidden=!done||!r.Fixed
+if(!r.Checks?.length)$('checks').append(el('p',active?'Waiting for results…':done?'No supported code blocks found.':'Run checks to see which commands work, fail or need manual review.'))
+for(const c of r.Checks||[]){
+const d=el('details',''),sum=el('summary','')
+sum.append(el('small','L'+c.Line),el('code',c.Command),el('b',c.Status,c.Status))
+d.append(sum,el('pre',c.Output));$('checks').append(d)
+if(c.Status==='Verified'){
+const pre=el('pre','');pre.append(el('del','−  '+c.Command),el('br',''),el('ins','+  '+c.Fix));$('changes').append(pre)
+}
+}
+}
+async function update(){
+try{const res=await fetch('/state');if(!res.ok)throw Error();const s=await res.json();render(s)}
+catch{$('warning').textContent='Connection lost. Restart NightProof and open the printed URL.';prev=''}
+}
+async function act(path){
+if(waiting)return
+waiting=true;$('action').disabled=$('run').disabled=true
+try{const res=await fetch('/'+path,{method:'POST',headers:{'X-NightProof':'1'}});if(!res.ok)throw Error(await res.text());await update()}
+catch(e){$('warning').textContent=e.message}
+finally{waiting=false;$('action').disabled=$('run').disabled=false}
+}
+$('crash').onclick=()=>act('crash-test');$('run').onclick=()=>act('run')
+$('action').onclick=()=>act(state.Status==='Running'?'stop':'resume')
+update();setInterval(()=>{if(!waiting)update()},850)
+</script></html>

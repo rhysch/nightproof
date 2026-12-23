@@ -1,0 +1,40 @@
+name: Verify NightProof
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.x'
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts
+      - run: go test -race -coverprofile=coverage.out ./...
+      - run: go vet ./...
+      - name: Confirm interrupted Omega workflow resumes only once
+        run: bash check-recovery.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovery-evidence
+          path: |
+            runs/*/events.jsonl
+            runs/*/README.patch
+            runs/*/handover.json
+      - name: Check SonarQube Cloud quality gate
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: SonarSource/sonarqube-scan-action@v8
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: https://sonarcloud.io
+        with:
+          args: >
+            -Dsonar.organization=${{ vars.SONAR_ORGANIZATION }}
+            -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY }}

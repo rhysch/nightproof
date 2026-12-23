@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:09,000
+NightProof checks whether a new developer can follow your README.
+
+2
+00:00:09,000 --> 00:00:27,000
+Omega starts a local workflow on a copy of the sample Go project.
+
+3
+00:00:27,000 --> 00:00:34,000
+The inspector runs the documented commands and saves a checkpoint.
+
+4
+00:00:34,000 --> 00:00:41,000
+Test recovery kills the worker. Resume loads the saved inspection.
+
+5
+00:00:41,000 --> 00:00:55,000
+The original files stay untouched. This run uses local rules without an API key.
+
+6
+00:00:55,000 --> 00:01:05,000
+NightProof finds the renamed command and builds it in a fresh copy.
+
+7
+00:01:05,000 --> 00:01:12,800
+Review the verified patch and the commands that still need human attention.

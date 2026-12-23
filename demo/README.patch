@@ -1,0 +1,13 @@
+diff --git a/README.md b/README.md
+index fe8fde8..d32d07f 100644
+--- a/README.md
++++ b/README.md
+@@ -4,7 +4,7 @@ Turn commit subjects into a Markdown release checklist.
+ 
+ ```sh
+ go test ./...
+-go build ./cmd/notes
++go build ./cmd/changelog
+ ```
+ 
+ Run the checklist generator after building it.

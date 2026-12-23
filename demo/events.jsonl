@@ -1,0 +1,20 @@
+{"event":"snapshot created","time":"2026-12-23T17:01:41.716268476Z"}
+{"event":"recovery test requested","time":"2026-12-23T17:01:41.716765004Z"}
+{"time":"2026-12-23T17:02:05.323Z","event":"checkpoint","step":0,"next":["inspect"]}
+{"time":"2026-12-23T17:02:05.364Z","event":"started","stage":"inspect"}
+{"time":"2026-12-23T17:02:09.807Z","event":"checkpoint","step":1,"next":["repair"]}
+{"time":"2026-12-23T17:02:09.811Z","event":"controlled kill","signal":"SIGKILL","pid":3519025}
+{"event":"Interrupted","time":"2026-12-23T17:02:09.912981165Z"}
+{"event":"resume requested","time":"2026-12-23T17:02:13.884237855Z"}
+{"time":"2026-12-23T17:02:30.297Z","event":"resumed","step":1}
+{"time":"2026-12-23T17:02:30.680Z","event":"started","stage":"repair"}
+{"time":"2026-12-23T17:02:31.049Z","event":"checkpoint","step":2,"next":["verify"]}
+{"time":"2026-12-23T17:02:31.075Z","event":"started","stage":"verify"}
+{"time":"2026-12-23T17:02:38.889Z","event":"checkpoint","step":3,"next":["handover"]}
+{"time":"2026-12-23T17:02:39.062Z","event":"started","stage":"handover"}
+{"time":"2026-12-23T17:02:39.446Z","event":"checkpoint","step":4,"next":["final"]}
+{"time":"2026-12-23T17:02:39.489Z","event":"checkpoint","step":5,"next":[]}
+{"time":"2026-12-23T17:02:39.500Z","event":"checkpoint","step":5,"next":[]}
+{"time":"2026-12-23T17:02:39.513Z","event":"finished"}
+{"event":"Complete","time":"2026-12-23T17:02:40.485805944Z"}
+{"event":"Passed: 1   ·   Fixes verified: 1   ·   Unresolved: 0   ·   Skipped: 1","time":"2026-12-23T17:02:40.494291184Z"}
