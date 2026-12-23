@@ -14,7 +14,6 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
-	"strings"
 	"sync"
 	"time"
 )
@@ -331,7 +330,7 @@ func main() {
 		} else if runtime.GOOS == "windows" {
 			tool = "rundll32.exe"
 			args = []string{"url.dll,FileProtocolHandler", url}
-		} else if strings.Contains(os.Getenv("WSL_DISTRO_NAME"), "Ubuntu") {
+		} else if os.Getenv("WSL_DISTRO_NAME") != "" {
 			tool = "explorer.exe"
 		}
 		cmd := exec.Command(tool, args...)

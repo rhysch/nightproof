@@ -4,13 +4,23 @@ NightProof checks Go README instructions overnight and delivers a tested patch f
 
 ## Start
 
-Install Go 1.22+, Git and Node.js 22.18+ with npm. From the project folder on Linux, WSL or macOS run
+Install Go 1.22 or newer on every system. Git is needed for checks. Node.js 22.18 or newer with npm enables Omega. If Node.js is missing or its install fails, the local Go mode still starts. No Docker, database or API key is needed.
+
+Start with the file for your system.
+
+| System | Start |
+|---|---|
+| Windows | Double-click `Start.cmd` |
+| macOS | Double-click `Start.command`. If macOS blocks it, open Terminal in the project folder and run `bash start.sh`. |
+| Linux or WSL | Run `bash start.sh` in Terminal |
+
+You can also open a terminal in the project folder on any system and run `go run .`. For Omega, install dependencies first with `npm ci --ignore-scripts`.
 
 ```sh
 bash start.sh
 ```
 
-On Windows double-click **Start.cmd**. Keep the terminal open. If the browser doesn't open, copy the printed URL into your browser. The port changes on each start.
+Keep the terminal open. If the browser doesn't open, copy the printed URL into your browser. The port changes on each start. In WSL, `explorer.exe` opens that URL in Windows when available.
 
 ## Try it
 
